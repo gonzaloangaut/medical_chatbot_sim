@@ -1,0 +1,19 @@
+{
+  "dataset_id": "end_to_end_pilot_v1",
+  "annotation_status": "draft_pending_manual_review",
+  "source_sufficiency_ids": [
+    "suff_dev_001",
+    "suff_dev_003",
+    "suff_dev_008",
+    "suff_dev_010",
+    "suff_dev_011",
+    "suff_dev_013",
+    "suff_dev_015",
+    "suff_dev_017",
+    "suff_dev_021",
+    "suff_dev_025",
+    "suff_dev_027",
+    "suff_dev_028"
+  ],
+  "cases": []
+}
