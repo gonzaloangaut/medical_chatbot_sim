@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Demo local de un asistente de información médica con RAG.">
+  <title>Asistente médico | Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/chat.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">+</span>
+      <div><h1>Asistente médico</h1><p>Demo educativa · RAG local</p></div>
+    </div>
+    <div class="top-actions">
+      <span id="connection" class="connection" role="status">Comprobando API…</span>
+      <button id="reset" class="reset" type="button">Nueva conversación</button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="Sobre el asistente">
+      <section class="side-intro">
+        <h2>Información de salud y trámites</h2>
+        <p>Preguntas sobre salud general y trámites de una clínica ficticia, respaldadas por documentos de referencia.</p>
+      </section>
+      <section class="suggestions" aria-labelledby="suggestions-heading">
+        <h3 id="suggestions-heading">Probá una pregunta</h3>
+        <button type="button" class="suggestion" data-question="¿Qué diferencia hay entre un resfrío y la influenza?">Resfrío vs. influenza <span aria-hidden="true">↗</span></button>
+        <button type="button" class="suggestion" data-question="¿Cómo solicito mi historia clínica en Demo Health Clinic?">Solicitar historia clínica <span aria-hidden="true">↗</span></button>
+        <button type="button" class="suggestion" data-question="¿En qué me podés ayudar?">Conocer el asistente <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="notice" aria-labelledby="notice-heading">
+        <h3 id="notice-heading">Antes de consultar</h3>
+        <p>Prototipo no validado clínicamente. No reemplaza a un profesional de salud ni sirve para urgencias, diagnósticos o tratamientos.</p>
+        <p>La clínica es ficticia. No ingreses datos médicos personales.</p>
+      </section>
+      <a class="api-link" href="/docs" target="_blank" rel="noopener noreferrer">Documentación de la API ↗</a>
+    </aside>
+    <section class="chat-panel" aria-label="Conversación">
+      <header class="chat-header">
+        <div><h2>Conversación</h2><p>Información general; no sustituye a un profesional de salud.</p></div>
+      </header>
+      <div id="messages" class="messages" role="log" aria-label="Mensajes" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+      <div class="composer">
+        <p id="request-status" class="request-status" role="status"></p>
+        <form id="chat-form">
+          <label class="sr-only" for="question">Tu pregunta</label>
+          <textarea id="question" name="question" rows="2" maxlength="2000" placeholder="Escribí tu pregunta…" required></textarea>
+          <button class="send" id="send" type="submit">Enviar <span aria-hidden="true">↑</span></button>
+        </form>
+        <p class="composer-note">Enter para enviar · Mayús + Enter para una nueva línea. El historial se mantiene solo en esta página.</p>
+      </div>
+    </section>
+  </main>
+  <noscript>Activá JavaScript para usar el chat.</noscript>
+</body>
+</html>

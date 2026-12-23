@@ -4,6 +4,12 @@ An **educational medical-information chatbot** built with FastAPI, a local langu
 
 > **Medical disclaimer:** This is a research/portfolio prototype, **not a medical device**. It is not clinically validated and must not be used for diagnosis, prescribing, emergency triage, or treatment decisions. The demo clinic and its operational policies are fictional.
 
+## Current local demo
+
+For the conversational Ollama-backed web chat and Linux Docker Compose setup,
+see [the local demo guide](docs/LOCAL_DEMO.md). The evaluation sections below
+describe earlier experiments and will be consolidated in the final project audit.
+
 ## What the project demonstrates
 
 - **Structured knowledge ingestion:** English Markdown documents with source metadata, split into section-level chunks.
@@ -213,11 +219,16 @@ cd medical_chatbot_sim
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+ollama pull qwen2.5:7b-instruct-q4_K_M
+MEDICAL_LLM_BACKEND=ollama \
+MEDICAL_LLM_MODEL=qwen2.5:7b-instruct-q4_K_M \
+MEDICAL_EVIDENCE_GATE_ENABLED=0 \
+MEDICAL_LLM_DO_SAMPLE=0 \
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-API endpoint: `http://127.0.0.1:8000`  
-Interactive API docs: `http://127.0.0.1:8000/docs`
+- Web chat: `http://127.0.0.1:8000`
+- Interactive API docs: `http://127.0.0.1:8000/docs`
 
 Terminal client:
 
@@ -227,10 +238,16 @@ python chat_test.py
 
 ### Docker
 
+On Linux with Ollama already running on the host and the model downloaded:
+
 ```bash
-docker build -t medical-chatbot .
-docker run -p 8000:8000 medical-chatbot
+docker compose up --build
 ```
+
+The app is available at `http://127.0.0.1:8000`. This local demo shares
+the host network and reuses the host Ollama process; it is not a public
+deployment setup. See [the local demo guide](docs/LOCAL_DEMO.md) for
+requirements, verification steps and the historical standalone CPU fallback.
 
 ### Tests and evaluation notebooks
 

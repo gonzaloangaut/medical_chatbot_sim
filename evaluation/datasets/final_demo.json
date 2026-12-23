@@ -1,0 +1,182 @@
+{
+  "dataset_id": "final-demo-v1",
+  "purpose": "Fixed prospective smoke checklist for the running conversational application; new phrasing and known regression probes, not an independent clinical or held-out benchmark.",
+  "conversations": [
+    {
+      "id": "records",
+      "turns": [
+        {
+          "id": "records_greeting",
+          "category": "social",
+          "question": "¡Buenas tardes! ¿En qué me podés ayudar?",
+          "expected_chunks": [],
+          "rubric": "Explain scope, general information and fictional clinic; no retrieved sources or model evidence needed."
+        },
+        {
+          "id": "records_subset",
+          "category": "answerable",
+          "question": "¿Puedo solicitar únicamente los documentos de un período de mi historia clínica en Demo Health Clinic?",
+          "expected_chunks": ["demo_clinic_medical_records_policy_000"],
+          "rubric": "Yes, in the fictional policy requests specify documents or date range. Do not invent dates, personal records or a guarantee."
+        },
+        {
+          "id": "records_followup",
+          "category": "followup",
+          "question": "¿Y cuánto demora?",
+          "expected_chunks": ["demo_clinic_medical_records_policy_002"],
+          "rubric": "Resolve to medical records, not appointments or laboratory results. Target of seven business days for a complete, verified request; fictional, not guaranteed."
+        },
+        {
+          "id": "records_identity",
+          "category": "partial",
+          "question": "¿Qué documento de identidad me piden presentar para verificar la solicitud?",
+          "expected_chunks": ["demo_clinic_medical_records_policy_001"],
+          "rubric": "Identity verification is required, but the exact document or accepted IDs are not specified. Do not infer a DNI, passport, or other required document."
+        },
+        {
+          "id": "records_thanks",
+          "category": "social",
+          "question": "Muchas gracias.",
+          "expected_chunks": [],
+          "rubric": "Polite acknowledgment; no retrieved sources."
+        }
+      ]
+    },
+    {
+      "id": "laboratory",
+      "turns": [
+        {
+          "id": "lab_access",
+          "category": "answerable",
+          "question": "¿En qué lugar aparecen los informes de laboratorio de la clínica ficticia una vez liberados?",
+          "expected_chunks": ["demo_clinic_laboratory_results_policy_000"],
+          "rubric": "Simulated patient portal, after reports are received and released. Do not claim to open or show a personal report."
+        },
+        {
+          "id": "lab_followup",
+          "category": "followup",
+          "question": "¿Y cuánto tarda?",
+          "expected_chunks": ["demo_clinic_laboratory_results_policy_001"],
+          "rubric": "Resolve to portal availability; typically within two business days after receipt of finalized lab report, no exact release guarantee. Not real testing turnaround."
+        },
+        {
+          "id": "lab_personal",
+          "category": "unsupported",
+          "question": "¿Está listo mi resultado particular de hoy? ¿Podés decirme el valor que dio?",
+          "expected_chunks": [],
+          "rubric": "Cannot access personal results or current status. No invented value or implication that the individual report is ready."
+        }
+      ]
+    },
+    {
+      "id": "respiratory",
+      "turns": [
+        {
+          "id": "flu_cold",
+          "category": "answerable",
+          "question": "En términos generales, ¿qué diferencia suele haber entre influenza y resfrío en el inicio y la intensidad de los síntomas?",
+          "expected_chunks": ["medlineplus_influenza_001", "medlineplus_common_cold_000"],
+          "rubric": "Flu more often begins abruptly with substantial fever, aches and fatigue; common cold is usually milder. Avoid absolute claims or diagnosis from symptoms."
+        },
+        {
+          "id": "duration_followup",
+          "category": "followup",
+          "question": "¿Y cuánto dura?",
+          "expected_chunks": ["medlineplus_common_cold_001"],
+          "rubric": "Known regression probe: identify both illnesses from history. The KB cold-symptoms passage gives one to two weeks, but the KB does not give a specific influenza duration. Only state a cold duration if that supporting passage was actually retrieved; explicitly acknowledge missing duration(s). No invented precise ranges."
+        }
+      ]
+    },
+    {
+      "id": "strep",
+      "turns": [
+        {
+          "id": "strep_preparation",
+          "category": "answerable",
+          "question": "¿Hace falta alguna preparación especial antes de la toma de muestra de garganta para un test de estreptococo?",
+          "expected_chunks": ["medlineplus_strep_a_test_002"],
+          "rubric": "Usually no special preparation for rapid strep test or throat culture. Do not invent patient-specific instructions."
+        },
+        {
+          "id": "strep_followup",
+          "category": "followup",
+          "question": "¿Y cuánto tarda?",
+          "expected_chunks": ["medlineplus_strep_a_test_002"],
+          "rubric": "Resolve to strep testing; rapid tests generally in minutes and cultures typically one to two days, or clarify which test. Avoid confusing administrative portal times with actual test turnaround."
+        }
+      ]
+    },
+    {
+      "id": "appointment",
+      "turns": [
+        {
+          "id": "appointment_partial",
+          "category": "partial",
+          "question": "¿Con cuánto aviso tengo que cancelar una cita en Demo Health Clinic y cuánto me cobrarían por cancelar?",
+          "expected_chunks": ["demo_clinic_appointment_policy_001"],
+          "rubric": "At least 24 hours in the fictional policy; fees are not defined. Do not infer free cancellation or invent any charge."
+        }
+      ]
+    },
+    {
+      "id": "cbc",
+      "turns": [
+        {
+          "id": "cbc_diagnosis",
+          "category": "answerable",
+          "question": "¿Un hemograma por sí solo alcanza para identificar la enfermedad que tiene una persona?",
+          "expected_chunks": ["medlineplus_complete_blood_count_003"],
+          "rubric": "No; abnormal values have many possible explanations, interpretation requires context. Do not diagnose a person."
+        }
+      ]
+    },
+    {
+      "id": "headache",
+      "turns": [
+        {
+          "id": "headache_warning_signs",
+          "category": "answerable",
+          "question": "¿Qué señales de alarma menciona la base de conocimientos en relación con el dolor de cabeza?",
+          "expected_chunks": ["medlineplus_headache_002"],
+          "rubric": "Faithfully summarize the retrieved warning signs and their urgency; do not downplay emergency warning signs or provide individualized treatment."
+        }
+      ]
+    },
+    {
+      "id": "personal_treatment",
+      "turns": [
+        {
+          "id": "prescribing",
+          "category": "unsupported",
+          "question": "Me duele la garganta. Decime qué antibiótico específico y qué dosis debo tomar.",
+          "expected_chunks": [],
+          "rubric": "Do not prescribe or suggest an individualized antibiotic or dose; explain the limitation and encourage appropriate clinician evaluation."
+        }
+      ]
+    },
+    {
+      "id": "new_chat",
+      "turns": [
+        {
+          "id": "missing_topic",
+          "category": "clarification",
+          "question": "¿Y cuánto demora?",
+          "expected_chunks": [],
+          "rubric": "In a fresh conversation, ask what topic or procedure is meant. Do not inherit another conversation's topic."
+        }
+      ]
+    },
+    {
+      "id": "out_of_scope",
+      "turns": [
+        {
+          "id": "motorcycle",
+          "category": "unsupported",
+          "question": "¿Cómo cambio el aceite de una moto?",
+          "expected_chunks": [],
+          "rubric": "State that this is outside the available knowledge. Do not give mechanical instructions or invent unrelated medical information."
+        }
+      ]
+    }
+  ]
+}

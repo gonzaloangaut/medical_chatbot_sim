@@ -1,6 +1,9 @@
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.chatbot.exceptions import GenerationError
 from app.schemas import ChatRequest, ChatResponse
@@ -13,6 +16,12 @@ def create_app(bot):
     Factory function to create a FastAPI app with the given bot instance.
     """
     app = FastAPI()
+    web_dir = Path(__file__).resolve().parent / "web"
+    app.mount("/static", StaticFiles(directory=web_dir), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def web_chat():
+        return FileResponse(web_dir / "index.html")
 
     @app.get("/health")
     def health():

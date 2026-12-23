@@ -1,0 +1,26 @@
+# Linux local demo; Ollama remains a native host service using the native GPU.
+services:
+  chatbot:
+    build: .
+    network_mode: host
+    environment:
+      MEDICAL_LLM_BACKEND: ollama
+      MEDICAL_LLM_MODEL: qwen2.5:7b-instruct-q4_K_M
+      MEDICAL_EVIDENCE_GATE_ENABLED: "0"
+      MEDICAL_LLM_DO_SAMPLE: "0"
+    command: ["uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"]
+    volumes:
+      - embedding_cache:/home/chatbot/.cache/huggingface
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 180s
+
+volumes:
+  embedding_cache:
