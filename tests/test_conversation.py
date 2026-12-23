@@ -3,11 +3,10 @@ import unittest
 
 from app.chatbot.conversation import (
     CLARIFY_RESPONSE, INTRO_RESPONSE, THANKS_RESPONSE,
-    ConversationalMedicalAssistance,
 )
 from app.chatbot.exceptions import GenerationError
 from app.chatbot.models import Chunk, RetrievedChunk
-from app.chatbot.service import NO_CONTEXT_RESPONSE
+from app.chatbot.service import MedicalAssistance, NO_CONTEXT_RESPONSE
 
 
 def user(text):
@@ -44,7 +43,7 @@ class ConversationTests(unittest.TestCase):
     def setUp(self):
         self.retriever = FakeRetriever()
         self.llm = FakeLLM()
-        self.bot = ConversationalMedicalAssistance(self.llm, self.retriever)
+        self.bot = MedicalAssistance(self.llm, self.retriever)
         self.topic = "¿Cómo solicito mi historia clínica en Demo Health Clinic?"
 
     def test_hello_and_capabilities_do_not_call_models(self):
@@ -160,11 +159,6 @@ class ConversationTests(unittest.TestCase):
         self.llm.generate = fail
         with self.assertRaises(GenerationError):
             self.bot.generate_response([user(self.topic)])
-
-    def test_conversational_path_rejects_experimental_gate(self):
-        with self.assertRaises(ValueError):
-            ConversationalMedicalAssistance(self.llm, self.retriever, object())
-
 
 if __name__ == "__main__":
     unittest.main()

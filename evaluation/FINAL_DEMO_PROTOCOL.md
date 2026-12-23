@@ -9,7 +9,10 @@ no independence or generalization claim is made.
 ## Configuration and execution
 
 Keep the working Docker Compose stack up (host Ollama, quantized Qwen2.5 7B,
-sampling disabled, experimental gate disabled). Do not run a second native
+sampling disabled, no experimental evidence gate). The original run was
+recorded before cleanup, with explicit backend and gate settings. The maintained
+application now defaults to this generation path. A new run is a regression
+check, not a replacement for the original raw output. Do not run a second native
 Uvicorn instance. Confirm the backend manually using the Compose configuration
 and `ollama ps` after a substantive question; the API health endpoint verifies
 the process, not the LLM configuration.

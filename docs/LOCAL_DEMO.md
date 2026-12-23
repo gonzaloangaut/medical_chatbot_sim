@@ -6,17 +6,15 @@ data.** Demo Health Clinic is fictional.
 
 ## Native mode (recommended for development)
 
-Requirements: Python 3.12 with the existing requirements installed; Ollama
-running locally and the local quantized model already pulled:
+Requirements: Python 3.12 in a virtual environment and Ollama running locally.
+Install the CPU runtime and pull the local quantized model:
 
 ```bash
+python -m pip install "torch==2.16.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-dev.txt
 ollama pull qwen2.5:7b-instruct-q4_K_M
 ollama list
 
-MEDICAL_LLM_BACKEND=ollama \
-MEDICAL_LLM_MODEL=qwen2.5:7b-instruct-q4_K_M \
-MEDICAL_EVIDENCE_GATE_ENABLED=0 \
-MEDICAL_LLM_DO_SAMPLE=0 \
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -45,6 +43,8 @@ configuration. FastAPI binds to localhost. Do not change the bind address or
 make Ollama public. No port mapping is required. Docker Desktop and rootless
 network behavior may differ; this recipe targets native Linux Docker Engine.
 
+Use Docker without sudo if your account is configured for it.
+
 1. Confirm host prerequisites:
 
    ```bash
@@ -57,8 +57,8 @@ network behavior may differ; this recipe targets native Linux Docker Engine.
 3. Build and start:
 
    ```bash
-   docker compose config
-   docker compose up --build
+   sudo docker compose config
+   sudo docker compose up --build
    ```
 
    The first build downloads Python dependencies and the first startup fetches
@@ -78,7 +78,7 @@ network behavior may differ; this recipe targets native Linux Docker Engine.
    Open http://127.0.0.1:8000 and test a full conversation, including
    “¿Y cuánto demora?”, “Nueva conversación” and the expandable sources.
 
-5. Stop the service with Ctrl+C, followed by `docker compose down`.
+5. Stop the service with Ctrl+C, followed by `sudo docker compose down`.
    Do not add `-v` unless you want to delete the downloaded embedding cache.
    Host Ollama and its models are unaffected.
 
@@ -95,8 +95,5 @@ network behavior may differ; this recipe targets native Linux Docker Engine.
   available VRAM/RAM. Do not run an extra Transformers language model
   alongside Ollama on memory-constrained systems.
 
-The standalone Dockerfile still permits the historical CPU Transformers
-backend with explicit localhost port publishing:
-`docker build -t medical-chatbot .` followed by
-`docker run --rm -p 127.0.0.1:8000:8000 medical-chatbot`.
-That is not the recommended configuration for the final demo.
+The maintained Docker image uses the local Ollama path only. The previous
+Transformers generator and experimental gate are available in the archive tag.

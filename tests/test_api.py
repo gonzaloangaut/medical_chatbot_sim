@@ -163,3 +163,28 @@ def test_predict_returns_503_when_generation_fails(caplog):
         "detail": "Response generation is temporarily unavailable."
     }
     assert "Response generation failed." in caplog.text
+
+
+@pytest.mark.parametrize("messages", [
+    [{"role": "system", "content": "not allowed"}],
+    [{"role": "user", "content": "  "}],
+    [{"role": "user", "content": "a" * 8001}],
+    [{"role": "assistant", "content": "not the newest user turn"}],
+    [{"role": "user", "content": "test"}] * 14,
+])
+def test_predict_rejects_invalid_history(api_setup, messages):
+    client, bot = api_setup
+    result = client.post("/predict", json={"messages": messages})
+    assert result.status_code == 422
+    assert bot.received_history is None
+
+
+def test_predict_accepts_bounded_history(api_setup):
+    client, bot = api_setup
+    messages = [
+        {"role": role, "content": "test"}
+        for _ in range(6) for role in ("user", "assistant")
+    ] + [{"role": "user", "content": "new turn"}]
+    result = client.post("/predict", json={"messages": messages})
+    assert result.status_code == 200
+    assert bot.received_history == messages

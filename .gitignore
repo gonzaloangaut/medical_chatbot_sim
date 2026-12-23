@@ -12,6 +12,10 @@ venv/
 
 # Environment variables
 .env
+.env.*
 
 # Local review archives
 *.tar.gz
+
+# Temporary evaluation checkpoints
+evaluation/results/**/*.tmp
