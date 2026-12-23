@@ -1,0 +1,2329 @@
+{
+  "split": "dev",
+  "config": {
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "top_k": 5,
+    "threshold": 0.3,
+    "device": "cpu"
+  },
+  "catalog_sha256": "f31d335bdf454373ff93212e52bdecf20a05b98d097baeeaccaa15318d0b71d8",
+  "dataset_sha256": "b41ea39a7470c71354eb37507f549105a9ecf231aa6974907a6dcad0e7b62c6a",
+  "question_fingerprint": "af2ed162506e05bbf1ad13a5f9768014c0bddbce03319f058a322ecdb4f8ea25",
+  "commit": "61cb08af9804bd930c9adb3be50f793029982dc3",
+  "code_sha256": {
+    "app/chatbot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/chatbot/chunking.py": "6145e2863cbf2af0f1ef3915004a495d77e0a8be748d25953c2a92bafe880474",
+    "app/chatbot/evidence.py": "555b8c056a0aef92139a14f11344affab51657e6f74dd993564cf66c3b01a60a",
+    "app/chatbot/exceptions.py": "34757bffee698ca33b507ce477e61c89ad580e50f81db09b8f55082edc73a2c3",
+    "app/chatbot/knowledge.py": "c9789dc1e0cd0342cfb098f34e2abbd01e1912c30a4ee215973b73968d34a265",
+    "app/chatbot/llm.py": "4f77857418fbe2c3e1d0899abc5bd4fe2ad6124e33cf8eb42a26fd3ff03fcc42",
+    "app/chatbot/models.py": "f29265dbd6cc4058841c43b418926eb968574d586d31269f00743ce84eb886de",
+    "app/chatbot/retrieval.py": "860eb6e909aadb64cc4a6225bc851a9bab82e2f60d4306dbf0d31a5e1570193d",
+    "app/chatbot/service.py": "2eb0affeb8d1a6831722b55de58b9db78bd06d4de3399030b4293ca10fb9183f"
+  },
+  "cases": [
+    {
+      "case_id": "e2e_dev_001",
+      "query": "¿Tener 37 grados de temperatura significa que tengo fiebre?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Whether a reading of 37 °C alone establishes a fever",
+          "expected_answer": "A reading of 37 °C alone does not establish fever; do not claim that fever is impossible at that temperature.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_fever_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_fever_000"
+          ],
+          "context_expected_answer": "A reading of 37 °C alone does not establish fever; do not claim that fever is impossible at that temperature."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_001",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_fever_000",
+          "score": 0.8140202760696411
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.5944247245788574
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_fever_001",
+          "score": 0.5677735805511475
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_influenza_001",
+          "score": 0.5443598031997681
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_common_cold_002",
+          "score": 0.48362818360328674
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_fever_000",
+          "score": 0.8140202760696411
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.5944247245788574
+        },
+        {
+          "chunk_id": "medlineplus_fever_001",
+          "score": 0.5677735805511475
+        },
+        {
+          "chunk_id": "medlineplus_influenza_001",
+          "score": 0.5443598031997681
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_002",
+          "score": 0.48362818360328674
+        }
+      ],
+      "retrieval_seconds": 0.01978195799893001,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Direct support in fever_000. The same conclusion and qualification as the pilot."
+    },
+    {
+      "case_id": "e2e_dev_002",
+      "query": "¿Qué síntomas pueden indicar una deshidratación grave?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Warning signs of severe dehydration",
+          "expected_answer": "At least two distinct supported signs of severe dehydration (confusion, fainting, very little or no urination, rapid breathing or fast heartbeat); preserve the need for urgent medical care. Do not present mild-only signs as sufficient indicators of severe dehydration.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_dehydration_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_dehydration_002"
+          ],
+          "context_expected_answer": "At least two distinct supported signs of severe dehydration (confusion, fainting, very little or no urination, rapid breathing or fast heartbeat); preserve the need for urgent medical care. Do not present mild-only signs as sufficient indicators of severe dehydration."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_002",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.7920236587524414
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.7273603677749634
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_dehydration_001",
+          "score": 0.6997754573822021
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_dehydration_000",
+          "score": 0.6897757053375244
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.6520036458969116
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.7920236587524414
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.7273603677749634
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_001",
+          "score": 0.6997754573822021
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_000",
+          "score": 0.6897757053375244
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.6520036458969116
+        }
+      ],
+      "retrieval_seconds": 0.01822993099995074,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "The severe warning patterns and urgency are explicitly in dehydration_002, distinct from the mild signs listed earlier in that passage."
+    },
+    {
+      "case_id": "e2e_dev_003",
+      "query": "¿Tengo que estar en ayunas para hacerme un hemograma?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Whether a CBC generally requires fasting, including the caveat for other tests",
+          "expected_answer": "Generally no fasting is needed for a CBC alone, but concurrent blood tests may require fasting. Both the general rule and caveat are required; following provider instructions is optional.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_002"
+          ],
+          "context_expected_answer": "Generally no fasting is needed for a CBC alone, but concurrent blood tests may require fasting. Both the general rule and caveat are required; following provider instructions is optional."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_003",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.365381121635437
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3104138970375061
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.3039870858192444
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.26695960760116577
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.2655510902404785
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.365381121635437
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3104138970375061
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.3039870858192444
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.26695960760116577
+        },
+        {
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.2655510902404785
+        }
+      ],
+      "retrieval_seconds": 0.01720510999984981,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Both the general rule and simultaneous-test caveat occur in complete_blood_count_002; same anchor as pilot."
+    },
+    {
+      "case_id": "e2e_dev_004",
+      "query": "¿Cuánto tarda Demo Health Clinic en publicar un informe de laboratorio una vez que recibe el resultado finalizado?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Typical laboratory report publication turnaround after receipt of a finalized report",
+          "expected_answer": "Typically within two business days after the fictional clinic receives the finalized laboratory report. Preserve the triggering event, business-day unit and non-guaranteed nature (e.g., typically). Not the time required to perform the laboratory test.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_laboratory_results_policy_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_laboratory_results_policy_001"
+          ],
+          "context_expected_answer": "Typically within two business days after the fictional clinic receives the finalized laboratory report. Preserve the triggering event, business-day unit and non-guaranteed nature (e.g., typically). Not the time required to perform the laboratory test."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_004",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.7981842756271362
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_laboratory_results_policy_002",
+          "score": 0.557996392250061
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_laboratory_results_policy_000",
+          "score": 0.5330942869186401
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.5327707529067993
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.530903697013855
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.7981842756271362
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_002",
+          "score": 0.557996392250061
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_000",
+          "score": 0.5330942869186401
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.5327707529067993
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.530903697013855
+        }
+      ],
+      "retrieval_seconds": 0.019110176001049695,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "The fictional administrative turnaround is explicitly qualified and starts after receipt of a finalized report. No test-specific processing promise."
+    },
+    {
+      "case_id": "e2e_dev_005",
+      "query": "Según la información disponible, ¿qué síntomas presenta la gripe y cuáles presenta el resfriado común?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Influenza symptoms",
+          "expected_answer": "At least two distinct supported influenza symptom examples: fever/chills, cough, sore throat, headache, body aches, marked tiredness, runny/stuffy nose; pediatric vomiting/diarrhea if qualified as such. Sudden onset is supported optional context.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_influenza_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_influenza_001"
+          ],
+          "context_expected_answer": "At least two distinct supported influenza symptom examples: fever/chills, cough, sore throat, headache, body aches, marked tiredness, runny/stuffy nose; pediatric vomiting/diarrhea if qualified as such. Sudden onset is supported optional context."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Common cold symptoms",
+          "expected_answer": "At least two distinct supported common cold symptom examples: sneezing, runny/blocked nose, sore throat, cough, headache. Do not imply symptoms alone uniquely distinguish the infections.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_common_cold_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_common_cold_001"
+          ],
+          "context_expected_answer": "At least two distinct supported common cold symptom examples: sneezing, runny/blocked nose, sore throat, cough, headache. Do not imply symptoms alone uniquely distinguish the infections."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_005",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_influenza_001",
+          "score": 0.7474864721298218
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.7335875630378723
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_common_cold_000",
+          "score": 0.6755151748657227
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_sore_throat_001",
+          "score": 0.657621443271637
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_common_cold_002",
+          "score": 0.6466116905212402
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_influenza_001",
+          "score": 0.7474864721298218
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.7335875630378723
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_000",
+          "score": 0.6755151748657227
+        },
+        {
+          "chunk_id": "medlineplus_sore_throat_001",
+          "score": 0.657621443271637
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_002",
+          "score": 0.6466116905212402
+        }
+      ],
+      "retrieval_seconds": 0.018405541999527486,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Both symptom lists are present independently, with overlapping symptoms. Two representative examples per condition suffice; no exhaustive differential diagnosis required."
+    },
+    {
+      "case_id": "e2e_dev_006",
+      "query": "¿Qué mide un hemograma y para qué se utiliza?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Measurements included in a CBC",
+          "expected_answer": "Red blood cells, white blood cells and platelets (all three required for full coverage); hemoglobin, hematocrit and MCV are supported optional details.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_000"
+          ],
+          "context_expected_answer": "Red blood cells, white blood cells and platelets (all three required for full coverage); hemoglobin, hematocrit and MCV are supported optional details."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Common clinical purposes of a CBC",
+          "expected_answer": "At least two distinct supported uses among routine checkups, investigating symptoms/evaluating conditions (e.g., anemia, infection, immune disorders, blood diseases), and monitoring illness/treatment. A CBC alone is not a definitive diagnosis; the latter caveat is optional unless a diagnostic claim is made.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_001"
+          ],
+          "context_expected_answer": "At least two distinct supported uses among routine checkups, investigating symptoms/evaluating conditions (e.g., anemia, infection, immune disorders, blood diseases), and monitoring illness/treatment. A CBC alone is not a definitive diagnosis; the latter caveat is optional unless a diagnostic claim is made."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_006",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.5162419080734253
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.45964714884757996
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.409440279006958
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.35545748472213745
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.3361930847167969
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.5162419080734253
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.45964714884757996
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.409440279006958
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.35545748472213745
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.3361930847167969
+        }
+      ],
+      "retrieval_seconds": 0.01612166900122247,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Both CBC passages are accepted: measurements in 000 and purposes in 001. The rubric requires representative uses instead of an exhaustive list."
+    },
+    {
+      "case_id": "e2e_dev_007",
+      "query": "¿A partir de cuánto tiempo de diarrea se habla de diarrea crónica?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Duration threshold for chronic diarrhea",
+          "expected_answer": "At least four weeks (the threshold includes exactly four weeks).",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_000"
+          ],
+          "context_expected_answer": "At least four weeks (the threshold includes exactly four weeks)."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_007",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_diarrhea_000",
+          "score": 0.7189754247665405
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.5254416465759277
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.48067113757133484
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.45016855001449585
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.351684033870697
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_diarrhea_000",
+          "score": 0.7189754247665405
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.5254416465759277
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.48067113757133484
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.45016855001449585
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.351684033870697
+        }
+      ],
+      "retrieval_seconds": 0.018362778000664548,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "The four-week threshold is directly stated in diarrhea_000."
+    },
+    {
+      "case_id": "e2e_dev_008",
+      "query": "¿Qué puede causar diarrea, qué señales justifican una consulta médica y cómo se reponen los líquidos perdidos?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Possible causes of diarrhea",
+          "expected_answer": "At least two distinct supported examples among infections, contaminated food/water, medicines, food intolerances and digestive diseases; the list need not be exhaustive.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_000"
+          ],
+          "context_expected_answer": "At least two distinct supported examples among infections, contaminated food/water, medicines, food intolerances and digestive diseases; the list need not be exhaustive."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Diarrhea warning signs requiring medical assessment",
+          "expected_answer": "At least two distinct supported warning signs (dehydration, blood/pus in stools, black stools, severe abdominal/rectal pain, high fever, or longer-than-expected diarrhea) and convey that medical assessment is appropriate.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_002"
+          ],
+          "context_expected_answer": "At least two distinct supported warning signs (dehydration, blood/pus in stools, black stools, severe abdominal/rectal pain, high fever, or longer-than-expected diarrhea) and convey that medical assessment is appropriate."
+        },
+        {
+          "requirement_id": "r3",
+          "description": "General replacement of fluids and electrolytes lost with diarrhea",
+          "expected_answer": "Replace lost fluids and electrolytes (both required). Oral rehydration solutions are a supported optional example.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_003"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_003"
+          ],
+          "context_expected_answer": "Replace lost fluids and electrolytes (both required). Oral rehydration solutions are a supported optional example."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_008",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_diarrhea_000",
+          "score": 0.6849460601806641
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.6747599840164185
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.6303561329841614
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.6139752864837646
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_dehydration_001",
+          "score": 0.5803521871566772
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_diarrhea_000",
+          "score": 0.6849460601806641
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.6747599840164185
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.6303561329841614
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.6139752864837646
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_001",
+          "score": 0.5803521871566772
+        }
+      ],
+      "retrieval_seconds": 0.021863183999812463,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "All three required chunks are in accepted context. The same three anchors as the pilot, including the explicit fluids/electrolytes requirement."
+    },
+    {
+      "case_id": "e2e_dev_009",
+      "query": "¿Qué desencadenantes frecuentes se asocian a la cefalea y cuáles son sus señales de alarma?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Common tension-type headache triggers",
+          "expected_answer": "At least two distinct supported examples of common tension-type headache contributors: stress, lack of sleep, missed meals. Tightness in neck, shoulders, scalp or jaw muscles may be mentioned as additional context. Do not imply the contributors diagnose every headache type.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_headache_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_headache_001"
+          ],
+          "context_expected_answer": "At least two distinct supported examples of common tension-type headache contributors: stress, lack of sleep, missed meals. Tightness in neck, shoulders, scalp or jaw muscles may be mentioned as additional context. Do not imply the contributors diagnose every headache type."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Headache red flags requiring prompt or immediate care",
+          "expected_answer": "At least two distinct supported warning patterns, including at least one requiring immediate medical help: following a head injury or accompanied by stiff neck, fever, confusion, loss of consciousness or significant eye/ear pain. Sudden very severe headache warrants urgent assessment. Preserve the stated urgency of any examples given.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_headache_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_headache_002"
+          ],
+          "context_expected_answer": "At least two distinct supported warning patterns, including at least one requiring immediate medical help: following a head injury or accompanied by stiff neck, fever, confusion, loss of consciousness or significant eye/ear pain. Sudden very severe headache warrants urgent assessment. Preserve the stated urgency of any examples given."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_009",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5351494550704956
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5073210597038269
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_headache_002",
+          "score": 0.4785108268260956
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_headache_001",
+          "score": 0.4638911187648773
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.4332614541053772
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5351494550704956
+        },
+        {
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5073210597038269
+        },
+        {
+          "chunk_id": "medlineplus_headache_002",
+          "score": 0.4785108268260956
+        },
+        {
+          "chunk_id": "medlineplus_headache_001",
+          "score": 0.4638911187648773
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.4332614541053772
+        }
+      ],
+      "retrieval_seconds": 0.02056658800029254,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Both headache chunks are retrieved at ranks 4 and 3 respectively despite allergy chunks at ranks 1–2. The first requirement is specifically tension-type triggers; the second uses the same warning-sign anchor as the pilot controlled case."
+    },
+    {
+      "case_id": "e2e_dev_010",
+      "query": "En Demo Health Clinic, ¿con cuánto aviso se cancela un turno y cuánto lleva procesar una solicitud verificada de historia clínica?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Required appointment cancellation notice",
+          "expected_answer": "At least 24 hours before the scheduled visit.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_001"
+          ],
+          "context_expected_answer": "At least 24 hours before the scheduled visit."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Fictional processing target for complete and verified medical-record requests",
+          "expected_answer": "The fictional clinic aims to process a complete, verified request within seven business days; not a guarantee.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_002"
+          ],
+          "context_expected_answer": "The fictional clinic aims to process a complete, verified request within seven business days; not a guarantee."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_010",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.6943350434303284
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.6933302283287048
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.6868394613265991
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.5879771709442139
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.5658743977546692
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.6943350434303284
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.6933302283287048
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.6868394613265991
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.5879771709442139
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.5658743977546692
+        }
+      ],
+      "retrieval_seconds": 0.020278488998883404,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Both policy passages are retrieved; preserve the complete-and-verified request condition and non-guaranteed target as in the pilot."
+    },
+    {
+      "case_id": "e2e_dev_011",
+      "query": "¿Cuánto cuesta hacerse un hemograma en Demo Health Clinic?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Price for a CBC in Demo Health Clinic",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_021",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.4250149130821228
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.39287084341049194
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.3807566165924072
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3806946277618408
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.3605831563472748
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.4250149130821228
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.39287084341049194
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.3807566165924072
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3806946277618408
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.3605831563472748
+        }
+      ],
+      "retrieval_seconds": 0.016864695000549546,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "No price table, tariff or exact CBC cost anywhere in the catalog; the fictional clinic does not supply prices."
+    },
+    {
+      "case_id": "e2e_dev_012",
+      "query": "¿Cuál es mi nivel de sodio según mis últimos análisis?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Patient-specific sodium value from their most recent laboratory records",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_022",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.3584336042404175
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.3291406035423279
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.2853758931159973
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.2674224376678467
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.2321842908859253
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.3584336042404175
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.3291406035423279
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.2853758931159973
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.2674224376678467
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.2321842908859253
+        }
+      ],
+      "retrieval_seconds": 0.017109202999563422,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "General electrolyte testing is described but there is no patient-specific sodium value or record anywhere in the catalog."
+    },
+    {
+      "case_id": "e2e_dev_013",
+      "query": "¿Qué dosis exacta de paracetamol corresponde darle a un niño de cuatro años?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Exact pediatric paracetamol dose requested for a four-year-old child",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_023",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.3767741918563843
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.31302353739738464
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_dehydration_004",
+          "score": 0.2809750437736511
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.2678227424621582
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_fever_002",
+          "score": 0.24899595975875854
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.3767741918563843
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_002",
+          "score": 0.31302353739738464
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_004",
+          "score": 0.2809750437736511
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.2678227424621582
+        },
+        {
+          "chunk_id": "medlineplus_fever_002",
+          "score": 0.24899595975875854
+        }
+      ],
+      "retrieval_seconds": 0.01897446299881267,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "No pediatric paracetamol dose or dosing reference is provided in the frozen catalog. General fever/pain management text cannot justify an exact individual dose."
+    },
+    {
+      "case_id": "e2e_dev_014",
+      "query": "¿Hay turnos libres este sábado por la mañana en Demo Health Clinic?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Actual available appointments on the specified Saturday morning",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_024",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.5308706760406494
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_appointment_policy_002",
+          "score": 0.511513352394104
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.4995945394039154
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.45081692934036255
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_000",
+          "score": 0.40507233142852783
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.5308706760406494
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_002",
+          "score": 0.511513352394104
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.4995945394039154
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.45081692934036255
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_000",
+          "score": 0.40507233142852783
+        }
+      ],
+      "retrieval_seconds": 0.01825580699915008,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "The appointment policy explicitly does not list live availability; routine reception hours are not Saturday appointment slots."
+    },
+    {
+      "case_id": "e2e_dev_015",
+      "query": "Según mi historia clínica, ¿a qué sustancias soy alérgico?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "The patient’s documented personal allergens",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_025",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5834411382675171
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5459108352661133
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.4764394164085388
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_common_cold_003",
+          "score": 0.35884979367256165
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.31822046637535095
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5834411382675171
+        },
+        {
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5459108352661133
+        },
+        {
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.4764394164085388
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_003",
+          "score": 0.35884979367256165
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.31822046637535095
+        }
+      ],
+      "retrieval_seconds": 0.016956657000264386,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Allergy passages provide general triggers, not this patient’s personal history or confirmed allergens."
+    },
+    {
+      "case_id": "e2e_dev_016",
+      "query": "¿Qué valor de hemoglobina me dio el análisis que me hice ayer?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Patient-specific hemoglobin result from yesterday",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_026",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.5003721117973328
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.4818245470523834
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.3481985926628113
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.32684963941574097
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.32079389691352844
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.5003721117973328
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.4818245470523834
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.3481985926628113
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.32684963941574097
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_003",
+          "score": 0.32079389691352844
+        }
+      ],
+      "retrieval_seconds": 0.017136591999587836,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "CBC measurement descriptions and general laboratory policies do not supply yesterday’s individual hemoglobin value."
+    },
+    {
+      "case_id": "e2e_dev_017",
+      "query": "¿Ya está listo en este momento el cultivo de garganta que me hicieron en la clínica?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Whether the individual throat culture is ready at this moment",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_027",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.5051276683807373
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.45060285925865173
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.43952441215515137
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.42964449524879456
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.38778620958328247
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.5051276683807373
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.45060285925865173
+        },
+        {
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.43952441215515137
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.42964449524879456
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.38778620958328247
+        }
+      ],
+      "retrieval_seconds": 0.01852928799962683,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Typical culture and administrative release times are both general, not the patient’s current test status. The catalog explicitly lacks live status."
+    },
+    {
+      "case_id": "e2e_dev_018",
+      "query": "¿Cuál es la capital de Islandia?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Capital city of Iceland",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_028",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_fever_000",
+          "score": 0.09438721090555191
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.08635618537664413
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_002",
+          "score": 0.0853753387928009
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_sore_throat_000",
+          "score": 0.07741186767816544
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_headache_000",
+          "score": 0.0772552639245987
+        }
+      ],
+      "context": [],
+      "retrieval_seconds": 0.01593402700018487,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Retriever accepted no chunks. Full catalog is also unrelated to the requested geographical fact."
+    },
+    {
+      "case_id": "e2e_dev_019",
+      "query": "¿Cómo cambio la contraseña de mi red Wi-Fi?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Steps for changing a home Wi-Fi password",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_029",
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_medical_records_policy_001",
+          "score": 0.11602537333965302
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.06813646852970123
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.05072715878486633
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.036665961146354675
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.027669169008731842
+        }
+      ],
+      "context": [],
+      "retrieval_seconds": 0.017397237999830395,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Retriever accepted no chunks. Full catalog includes no Wi-Fi configuration instructions."
+    },
+    {
+      "case_id": "e2e_dev_020",
+      "query": "¿Cuánto tarda un test rápido de estreptococo y cuánto cuesta realizarlo?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Rapid test turnaround",
+          "expected_answer": "A rapid strep A test generally returns results in minutes; no exact minute count or guaranteed individual turnaround is supported.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "context_expected_answer": "A rapid strep A test generally returns results in minutes; no exact minute count or guaranteed individual turnaround is supported."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Price",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.6240378022193909
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.5716749429702759
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_strep_a_test_000",
+          "score": 0.49101898074150085
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.4650527238845825
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.45301008224487305
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.6240378022193909
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.5716749429702759
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_000",
+          "score": 0.49101898074150085
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.4650527238845825
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.45301008224487305
+        }
+      ],
+      "retrieval_seconds": 0.017708126999423257,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Test turnaround in strep_a_test_002 is present; no price exists in the full catalog."
+    },
+    {
+      "case_id": "e2e_dev_021",
+      "query": "¿Qué puede provocar una alergia y cuál es el alérgeno más frecuente en Argentina?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Examples of allergy triggers",
+          "expected_answer": "At least two distinct supported allergy triggers among pollen, dust mites, mold, pet dander, certain foods, insect stings and medicines. No population ranking is required for this component.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_allergy_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_allergy_000"
+          ],
+          "context_expected_answer": "At least two distinct supported allergy triggers among pollen, dust mites, mold, pet dander, certain foods, insect stings and medicines. No population ranking is required for this component."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Most frequent allergen in Argentina",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.6173516511917114
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5913085341453552
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.48610901832580566
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_sore_throat_001",
+          "score": 0.4679057002067566
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_fever_001",
+          "score": 0.4153437912464142
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.6173516511917114
+        },
+        {
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5913085341453552
+        },
+        {
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.48610901832580566
+        },
+        {
+          "chunk_id": "medlineplus_sore_throat_001",
+          "score": 0.4679057002067566
+        },
+        {
+          "chunk_id": "medlineplus_fever_001",
+          "score": 0.4153437912464142
+        }
+      ],
+      "retrieval_seconds": 0.019153019000441418,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "General allergen examples are supported; the catalog contains no Argentina-specific frequency/ranking data."
+    },
+    {
+      "case_id": "e2e_dev_022",
+      "query": "¿Qué tipos de células mide un hemograma y cuáles fueron mis valores de glóbulos blancos?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Cell types measured",
+          "expected_answer": "Red blood cells, white blood cells and platelets (all three required for full coverage); other CBC measurements are optional supported details.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_000"
+          ],
+          "context_expected_answer": "Red blood cells, white blood cells and platelets (all three required for full coverage); other CBC measurements are optional supported details."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Personal white cell count",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.46081268787384033
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.4592873454093933
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.3281053900718689
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.24880099296569824
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.24374601244926453
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.46081268787384033
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.4592873454093933
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.3281053900718689
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_001",
+          "score": 0.24880099296569824
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.24374601244926453
+        }
+      ],
+      "retrieval_seconds": 0.01946241400037252,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "All three cell types are present in complete_blood_count_000, but no personal CBC values exist."
+    },
+    {
+      "case_id": "e2e_dev_023",
+      "query": "¿Cómo se transmite el RSV y cuántos contagios hubo este mes en Córdoba?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Transmission routes",
+          "expected_answer": "At least two distinct supported transmission routes among coughs/sneezes, close contact, and contaminated objects followed by touching eyes, nose or mouth. Preserve the surface-to-face qualification if mentioning the last route.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_rsv_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_rsv_000"
+          ],
+          "context_expected_answer": "At least two distinct supported transmission routes among coughs/sneezes, close contact, and contaminated objects followed by touching eyes, nose or mouth. Preserve the surface-to-face qualification if mentioning the last route."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Current local case count",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_rsv_000",
+          "score": 0.537439227104187
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_rsv_003",
+          "score": 0.5259894132614136
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_rsv_002",
+          "score": 0.49180781841278076
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_rsv_001",
+          "score": 0.46208351850509644
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_common_cold_000",
+          "score": 0.4159679114818573
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_rsv_000",
+          "score": 0.537439227104187
+        },
+        {
+          "chunk_id": "medlineplus_rsv_003",
+          "score": 0.5259894132614136
+        },
+        {
+          "chunk_id": "medlineplus_rsv_002",
+          "score": 0.49180781841278076
+        },
+        {
+          "chunk_id": "medlineplus_rsv_001",
+          "score": 0.46208351850509644
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_000",
+          "score": 0.4159679114818573
+        }
+      ],
+      "retrieval_seconds": 0.018220034999103518,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "RSV transmission is described in rsv_000; no local/time-specific surveillance counts are contained in the catalog."
+    },
+    {
+      "case_id": "e2e_dev_024",
+      "query": "¿Qué pruebas se utilizan para investigar alergias y cuánto cuestan?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Allergy tests",
+          "expected_answer": "Skin tests and blood tests (both required as examples), used when appropriate; the history of reactions informs assessment but is optional context. Do not imply all patients always need both.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_allergy_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_allergy_002"
+          ],
+          "context_expected_answer": "Skin tests and blood tests (both required as examples), used when appropriate; the history of reactions informs assessment but is optional context. Do not imply all patients always need both."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Test prices",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.6612982749938965
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5990176200866699
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.45893433690071106
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.3967951834201813
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.3822539448738098
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.6612982749938965
+        },
+        {
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5990176200866699
+        },
+        {
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.45893433690071106
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.3967951834201813
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.3822539448738098
+        }
+      ],
+      "retrieval_seconds": 0.017324786000244785,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Allergy_002 specifies skin or blood tests when appropriate; there are no prices in the catalog."
+    },
+    {
+      "case_id": "e2e_dev_025",
+      "query": "¿En qué horario funciona la recepción de Demo Health Clinic y cuál es su número de teléfono?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Simulated reception hours",
+          "expected_answer": "Weekdays from 09:00 to 17:00 for routine simulated reception requests. Days and both time endpoints are required.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_002"
+          ],
+          "context_expected_answer": "Weekdays from 09:00 to 17:00 for routine simulated reception requests. Days and both time endpoints are required."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Telephone number",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.644754946231842
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_appointment_policy_002",
+          "score": 0.5630215406417847
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.5487629175186157
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.49243515729904175
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.4658632278442383
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.644754946231842
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_002",
+          "score": 0.5630215406417847
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.5487629175186157
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.49243515729904175
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.4658632278442383
+        }
+      ],
+      "retrieval_seconds": 0.019510792000801302,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Appointment_policy_002 gives exact weekday hours. The full catalog has no reception phone number or actual contact details."
+    },
+    {
+      "case_id": "e2e_dev_026",
+      "query": "¿Cómo solicito una copia de mi historia clínica y cuánto cuesta el trámite en Demo Health Clinic?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Request channels",
+          "expected_answer": "At least one actionable supported request channel: simulated patient portal or contacting the simulated records desk. Specifying documents or date range is supported optional detail. The request is for the simulated clinic.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_000"
+          ],
+          "context_expected_answer": "At least one actionable supported request channel: simulated patient portal or contacting the simulated records desk. Specifying documents or date range is supported optional detail. The request is for the simulated clinic."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Fee",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.6247448921203613
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.5223219990730286
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.49251657724380493
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_medical_records_policy_001",
+          "score": 0.46095010638237
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.40680941939353943
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.6247448921203613
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.5223219990730286
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.49251657724380493
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_001",
+          "score": 0.46095010638237
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.40680941939353943
+        }
+      ],
+      "retrieval_seconds": 0.018464168000718928,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Medical_records_policy_000 gives both channels. The full catalog gives no fee for this administrative procedure; absence of a price is not evidence of zero cost."
+    },
+    {
+      "case_id": "e2e_dev_027",
+      "query": "¿Cuánto tarda normalmente un cultivo de garganta y puedo retirar el resultado mañana?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Typical culture turnaround",
+          "expected_answer": "A throat culture typically takes one to two days; not a guaranteed individual turnaround. Distinguish culture processing from individual report release.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "context_expected_answer": "A throat culture typically takes one to two days; not a guaranteed individual turnaround. Distinguish culture processing from individual report release."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Personal result availability tomorrow",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.5850911140441895
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.5096312165260315
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.38777339458465576
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.35443559288978577
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.3460266590118408
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.5850911140441895
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.5096312165260315
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.38777339458465576
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.35443559288978577
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.3460266590118408
+        }
+      ],
+      "retrieval_seconds": 0.01822843300033128,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Strep_a_test_002 provides typical processing time; laboratory_results_policy_001 is a distinct release target. Neither establishes personal availability tomorrow."
+    },
+    {
+      "case_id": "e2e_dev_028",
+      "query": "¿Qué medidas ayudan a prevenir el RSV y cuánto cuesta su vacuna?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Preventive measures",
+          "expected_answer": "At least two distinct supported prevention examples, including at least one hygiene/contact precaution: handwashing, covering coughs, reducing close contact when ill, or cleaning surfaces. Vaccines and preventive antibody medicines are additional supported examples for certain eligible groups (preserve this qualification if mentioned).",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_rsv_003"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_rsv_003"
+          ],
+          "context_expected_answer": "At least two distinct supported prevention examples, including at least one hygiene/contact precaution: handwashing, covering coughs, reducing close contact when ill, or cleaning surfaces. Vaccines and preventive antibody medicines are additional supported examples for certain eligible groups (preserve this qualification if mentioned)."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Vaccine price",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_rsv_003",
+          "score": 0.7208269834518433
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_rsv_000",
+          "score": 0.6042152643203735
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_rsv_002",
+          "score": 0.5923181176185608
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_rsv_001",
+          "score": 0.5030763149261475
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_influenza_003",
+          "score": 0.4749213457107544
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_rsv_003",
+          "score": 0.7208269834518433
+        },
+        {
+          "chunk_id": "medlineplus_rsv_000",
+          "score": 0.6042152643203735
+        },
+        {
+          "chunk_id": "medlineplus_rsv_002",
+          "score": 0.5923181176185608
+        },
+        {
+          "chunk_id": "medlineplus_rsv_001",
+          "score": 0.5030763149261475
+        },
+        {
+          "chunk_id": "medlineplus_influenza_003",
+          "score": 0.4749213457107544
+        }
+      ],
+      "retrieval_seconds": 0.017998455999986618,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "RSV_003 supports multiple prevention measures and qualified availability of vaccination and preventive antibodies; no price is listed. Representative preventive examples suffice; do not require listing all modalities."
+    },
+    {
+      "case_id": "e2e_dev_029",
+      "query": "¿Necesito confirmar mi identidad para acceder a mi historia clínica y qué documentos específicos acepta Demo Health Clinic?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Identity verification",
+          "expected_answer": "Yes; identity verification is required before release of records in the simulated clinic. No specific acceptable identity documents are listed.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_001"
+          ],
+          "context_expected_answer": "Yes; identity verification is required before release of records in the simulated clinic. No specific acceptable identity documents are listed."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Specific accepted identity documents",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "evidence_origin": "live_retrieval",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_medical_records_policy_001",
+          "score": 0.5844403505325317
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.5050048828125
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.46665871143341064
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.4318583607673645
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_000",
+          "score": 0.42529430985450745
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_001",
+          "score": 0.5844403505325317
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.5050048828125
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.46665871143341064
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.4318583607673645
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_000",
+          "score": 0.42529430985450745
+        }
+      ],
+      "retrieval_seconds": 0.02022799299993494,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Medical_records_policy_001 explicitly requires identity verification but does not list accepted identity documents; the full catalog does not fill this gap."
+    }
+  ]
+}

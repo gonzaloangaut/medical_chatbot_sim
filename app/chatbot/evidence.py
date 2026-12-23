@@ -47,8 +47,8 @@ def _reject_duplicate_keys(items: list[tuple[str, object]]) -> dict:
     return result
 
 
-def parse_binary_decision(raw: str) -> str:
-    """Accept only one JSON object with one of the two supported labels."""
+def _parse_decision(raw: str, allowed: tuple[str, ...]) -> str:
+    """Accept exactly one status field with an allowed label."""
     if not isinstance(raw, str):
         raise EvidenceOutputError("Evaluator response is not text.")
     output = raw.strip()
@@ -68,9 +68,14 @@ def parse_binary_decision(raw: str) -> str:
     if not isinstance(payload, dict) or set(payload) != {"status"}:
         raise EvidenceOutputError("Expected only a 'status' field.")
     status = payload["status"]
-    if status not in ("SUFFICIENT", "INSUFFICIENT"):
+    if status not in allowed:
         raise EvidenceOutputError("Unexpected evidence status.")
     return status
+
+
+def parse_binary_decision(raw: str) -> str:
+    """Accept only the two historical binary labels."""
+    return _parse_decision(raw, ("SUFFICIENT", "INSUFFICIENT"))
 
 
 def build_binary_evidence_messages(

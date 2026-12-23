@@ -59,6 +59,9 @@ class MedicalAssistance:
     This class handles the chatbot to generate responses.
     """
 
+    accepted_evidence_statuses = frozenset({"SUFFICIENT"})
+    answer_system_prompt = SYSTEM_PROMPT
+
     def __init__(
         self,
         llm,
@@ -189,7 +192,7 @@ class MedicalAssistance:
             )
 
         # Optional, experimental sufficiency assessment. Retrieval itself is unchanged.
-        # Run the answer generator only if the gate predicts complete support.
+        # The default accepts only complete support; a subclass may allow partial support.
         if self.evidence_gate is not None:
             try:
                 decision = self.evidence_gate.assess(
@@ -203,7 +206,7 @@ class MedicalAssistance:
             except Exception as error:
                 raise GenerationError("Evidence assessment failed.") from error
 
-            if decision != "SUFFICIENT":
+            if decision not in self.accepted_evidence_statuses:
                 return AssistantResponse(response=NO_CONTEXT_RESPONSE, sources=[])
 
         # Build context and provenance
@@ -225,7 +228,7 @@ class MedicalAssistance:
         messages = [
             {
                 "role": "system",
-                "content": SYSTEM_PROMPT,
+                "content": self.answer_system_prompt,
             },
             {
                 "role": "user",

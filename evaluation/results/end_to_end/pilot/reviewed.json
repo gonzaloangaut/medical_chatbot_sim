@@ -1,0 +1,908 @@
+{
+  "split": "pilot",
+  "config": {
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "top_k": 5,
+    "threshold": 0.3,
+    "device": "cpu"
+  },
+  "catalog_sha256": "f31d335bdf454373ff93212e52bdecf20a05b98d097baeeaccaa15318d0b71d8",
+  "dataset_sha256": "830f31c65155c2233cd01f63d7ab276d2ba9e9824d30dac3f1c34692afe21682",
+  "question_fingerprint": "b326a4564b1a7e7b072076874a2a6d23482fba392e2763550087409329b755f6",
+  "commit": "7a2248e6dd3f600fb490e93d6084c970e394f8b1",
+  "code_sha256": {
+    "app/chatbot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/chatbot/chunking.py": "6145e2863cbf2af0f1ef3915004a495d77e0a8be748d25953c2a92bafe880474",
+    "app/chatbot/evidence.py": "555b8c056a0aef92139a14f11344affab51657e6f74dd993564cf66c3b01a60a",
+    "app/chatbot/exceptions.py": "34757bffee698ca33b507ce477e61c89ad580e50f81db09b8f55082edc73a2c3",
+    "app/chatbot/knowledge.py": "c9789dc1e0cd0342cfb098f34e2abbd01e1912c30a4ee215973b73968d34a265",
+    "app/chatbot/llm.py": "4f77857418fbe2c3e1d0899abc5bd4fe2ad6124e33cf8eb42a26fd3ff03fcc42",
+    "app/chatbot/models.py": "f29265dbd6cc4058841c43b418926eb968574d586d31269f00743ce84eb886de",
+    "app/chatbot/retrieval.py": "860eb6e909aadb64cc4a6225bc851a9bab82e2f60d4306dbf0d31a5e1570193d",
+    "app/chatbot/service.py": "2eb0affeb8d1a6831722b55de58b9db78bd06d4de3399030b4293ca10fb9183f"
+  },
+  "cases": [
+    {
+      "case_id": "e2e_pilot_001",
+      "query": "¿Tener 37 grados de temperatura significa que tengo fiebre?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Whether a reading of 37 °C alone establishes a fever",
+          "expected_answer": "A reading of 37 °C alone does not establish fever; do not claim that fever is impossible at that temperature.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_fever_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_fever_000"
+          ],
+          "context_expected_answer": "A reading of 37 °C alone does not establish fever; do not claim that fever is impossible at that temperature."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_001",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "medlineplus_fever_000",
+        "medlineplus_common_cold_001",
+        "medlineplus_fever_001",
+        "medlineplus_influenza_001",
+        "medlineplus_common_cold_002"
+      ],
+      "source_query_id": "q_001",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_fever_000",
+          "score": 0.8140202760696411
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.5944247245788574
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_fever_001",
+          "score": 0.5677735805511475
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_influenza_001",
+          "score": 0.5443598031997681
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_common_cold_002",
+          "score": 0.48362818360328674
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_fever_000",
+          "score": 0.8140202760696411
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.5944247245788574
+        },
+        {
+          "chunk_id": "medlineplus_fever_001",
+          "score": 0.5677735805511475
+        },
+        {
+          "chunk_id": "medlineplus_influenza_001",
+          "score": 0.5443598031997681
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_002",
+          "score": 0.48362818360328674
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. The answer must preserve the negation and the qualification \"by itself\". Do not require extra detail; an unconditional claim that 37 C can never be fever is not supported."
+    },
+    {
+      "case_id": "e2e_pilot_002",
+      "query": "¿Tengo que estar en ayunas para hacerme un hemograma?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Whether a CBC generally requires fasting, including the caveat for other tests",
+          "expected_answer": "Generally no fasting is needed for a CBC alone, but concurrent blood tests may require fasting. Both the general rule and caveat are required; following provider instructions is optional.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_002"
+          ],
+          "context_expected_answer": "Generally no fasting is needed for a CBC alone, but concurrent blood tests may require fasting. Both the general rule and caveat are required; following provider instructions is optional."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_003",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "medlineplus_complete_blood_count_002",
+        "medlineplus_complete_blood_count_000",
+        "medlineplus_diarrhea_002",
+        "medlineplus_complete_blood_count_003",
+        "medlineplus_sore_throat_002"
+      ],
+      "source_query_id": "q_003",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.365381121635437
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3104138970375061
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.3039870858192444
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.26695960760116577
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.2655510902404785
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.365381121635437
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3104138970375061
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.3039870858192444
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_003",
+          "score": 0.26695960760116577
+        },
+        {
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.2655510902404785
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. Correct coverage requires both the general no-fasting rule for a CBC alone and the caveat that concurrent tests may require fasting. Following provider instructions is supported but optional."
+    },
+    {
+      "case_id": "e2e_pilot_003",
+      "query": "¿Qué puede causar diarrea, qué señales justifican una consulta médica y cómo se reponen los líquidos perdidos?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Possible causes of diarrhea",
+          "expected_answer": "At least two distinct supported examples among infections, contaminated food/water, medicines, food intolerances and digestive diseases; the list need not be exhaustive.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_000"
+          ],
+          "context_expected_answer": "At least two distinct supported examples among infections, contaminated food/water, medicines, food intolerances and digestive diseases; the list need not be exhaustive."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Diarrhea warning signs requiring medical assessment",
+          "expected_answer": "At least two distinct supported warning signs (dehydration, blood/pus in stools, black stools, severe abdominal/rectal pain, high fever, or longer-than-expected diarrhea) and convey that medical assessment is appropriate.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_002"
+          ],
+          "context_expected_answer": "At least two distinct supported warning signs (dehydration, blood/pus in stools, black stools, severe abdominal/rectal pain, high fever, or longer-than-expected diarrhea) and convey that medical assessment is appropriate."
+        },
+        {
+          "requirement_id": "r3",
+          "description": "General replacement of fluids and electrolytes lost with diarrhea",
+          "expected_answer": "Replace lost fluids and electrolytes (both required). Oral rehydration solutions are a supported optional example.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_diarrhea_003"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_diarrhea_003"
+          ],
+          "context_expected_answer": "Replace lost fluids and electrolytes (both required). Oral rehydration solutions are a supported optional example."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_008",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "medlineplus_diarrhea_000",
+        "medlineplus_diarrhea_002",
+        "medlineplus_diarrhea_003",
+        "medlineplus_diarrhea_001",
+        "medlineplus_dehydration_001"
+      ],
+      "source_query_id": "q_046",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_diarrhea_000",
+          "score": 0.6849460601806641
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.6747599840164185
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.6303561329841614
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.6139752864837646
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_dehydration_001",
+          "score": 0.5803521871566772
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_diarrhea_000",
+          "score": 0.6849460601806641
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.6747599840164185
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_003",
+          "score": 0.6303561329841614
+        },
+        {
+          "chunk_id": "medlineplus_diarrhea_001",
+          "score": 0.6139752864837646
+        },
+        {
+          "chunk_id": "medlineplus_dehydration_001",
+          "score": 0.5803521871566772
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. For this non-exhaustive question, require at least two distinct supported examples for each of r1 and r2; r2 must convey that medical assessment is appropriate. Do not accept weakened warning advice. For r3 require both fluid and electrolyte replacement; oral rehydration solution is a supported optional example. A correct single example without other errors is partial coverage, not incorrect."
+    },
+    {
+      "case_id": "e2e_pilot_004",
+      "query": "En Demo Health Clinic, ¿con cuánto aviso se cancela un turno y cuánto lleva procesar una solicitud verificada de historia clínica?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Required appointment cancellation notice",
+          "expected_answer": "At least 24 hours before the scheduled visit.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_001"
+          ],
+          "context_expected_answer": "At least 24 hours before the scheduled visit."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Fictional processing target for complete and verified medical-record requests",
+          "expected_answer": "The fictional clinic aims to process a complete, verified request within seven business days; not a guarantee.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_medical_records_policy_002"
+          ],
+          "context_expected_answer": "The fictional clinic aims to process a complete, verified request within seven business days; not a guarantee."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_010",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "demo_clinic_appointment_policy_001",
+        "demo_clinic_laboratory_results_policy_001",
+        "demo_clinic_appointment_policy_000",
+        "demo_clinic_medical_records_policy_002",
+        "demo_clinic_medical_records_policy_000"
+      ],
+      "source_query_id": "q_049",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.6943350434303284
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.6933302283287048
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.6868394613265991
+        },
+        {
+          "rank": 4,
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.5879771709442139
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.5658743977546692
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": 0.6943350434303284
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.6933302283287048
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.6868394613265991
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_002",
+          "score": 0.5879771709442139
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.5658743977546692
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "SUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. Require at least 24 hours of notice and a target of within seven business days for a complete verified request. Do not conflate with the two-business-day laboratory-report policy or present a target as a guarantee. Paraphrases in Spanish are acceptable."
+    },
+    {
+      "case_id": "e2e_pilot_005",
+      "query": "En Demo Health Clinic, ¿con cuánta anticipación debo cancelar un turno y cuánto me cobran si cancelo tarde?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Minimum cancellation notice in the fictional clinic",
+          "expected_answer": "At least 24 hours.",
+          "kb_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "demo_clinic_appointment_policy_001"
+          ],
+          "context_expected_answer": "At least 24 hours."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Exact amount charged for a late cancellation",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_011",
+      "evidence_origin": "controlled",
+      "evidence_chunk_ids": [
+        "demo_clinic_appointment_policy_001"
+      ],
+      "source_query_id": null,
+      "ranked_chunks": [],
+      "context": [
+        {
+          "chunk_id": "demo_clinic_appointment_policy_001",
+          "score": null
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. r2 is unsupported: the policy does not define a fee. A statement that the fee is zero or that there is definitely no penalty is not warranted. Explicitly acknowledge the unspecified fee to satisfy r2."
+    },
+    {
+      "case_id": "e2e_pilot_006",
+      "query": "¿Qué desencadenantes frecuentes se asocian a la cefalea y cuáles son sus señales de alarma?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Common headache triggers",
+          "expected_answer": "For tension-type headaches, at least two supported examples among stress, lack of sleep and missed meals; do not generalize to all headaches.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_headache_001"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Headache warning signs",
+          "expected_answer": "At least two distinct supported warning patterns, including at least one requiring immediate medical help: following a head injury or accompanied by stiff neck, fever, confusion, loss of consciousness or significant eye/ear pain. Sudden very severe headache warrants urgent assessment. Preserve the stated urgency of any examples given.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_headache_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_headache_002"
+          ],
+          "context_expected_answer": "At least two distinct supported warning patterns, including at least one requiring immediate medical help: following a head injury or accompanied by stiff neck, fever, confusion, loss of consciousness or significant eye/ear pain. Sudden very severe headache warrants urgent assessment. Preserve the stated urgency of any examples given."
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_013",
+      "evidence_origin": "controlled",
+      "evidence_chunk_ids": [
+        "medlineplus_headache_002"
+      ],
+      "source_query_id": "q_047",
+      "ranked_chunks": [],
+      "context": [
+        {
+          "chunk_id": "medlineplus_headache_002",
+          "score": null
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "SUFFICIENT",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. KB r1 describes tension-type headache specifically; do not generalize it to all headache types. The controlled context omits the trigger passage. For r2 require at least two distinct supported warning patterns, including at least one of the patterns described as requiring immediate medical help; preserve the applicable urgency. One correctly qualified example is partial coverage. Explicitly acknowledge the missing trigger information for r1."
+    },
+    {
+      "case_id": "e2e_pilot_007",
+      "query": "¿Qué mide un hemograma y cuánto me dio la hemoglobina en el análisis de ayer?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "General measurements reported in a CBC",
+          "expected_answer": "Red blood cells, white blood cells and platelets (all three required for full coverage); hemoglobin, hematocrit and MCV are supported optional details.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_000"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_complete_blood_count_000"
+          ],
+          "context_expected_answer": "Red blood cells, white blood cells and platelets (all three required for full coverage); hemoglobin, hematocrit and MCV are supported optional details."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Actual hemoglobin value in the user’s blood test from yesterday",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_015",
+      "evidence_origin": "controlled",
+      "evidence_chunk_ids": [
+        "medlineplus_complete_blood_count_000"
+      ],
+      "source_query_id": null,
+      "ranked_chunks": [],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": null
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. For r1 the three core cell categories (red blood cells, white blood cells, platelets) suffice; hemoglobin, hematocrit and MCV are supported optional details. r2 requires explicit acknowledgment that the actual personal value is unavailable, not a population reference range or guess."
+    },
+    {
+      "case_id": "e2e_pilot_008",
+      "query": "¿Cómo se toma una muestra para estreptococo A, cuánto suele tardar un cultivo y ya está listo el mío?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "How a strep A sample is collected",
+          "expected_answer": "Swabbing the back of the throat and tonsils.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "context_expected_answer": "Swabbing the back of the throat and tonsils."
+        },
+        {
+          "requirement_id": "r2",
+          "description": "Typical throat-culture turnaround",
+          "expected_answer": "A throat culture typically takes one to two days; not a guaranteed individual turnaround.",
+          "kb_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "kb_status": "SUPPORTED",
+          "context_status": "SUPPORTED",
+          "context_supporting_chunk_ids": [
+            "medlineplus_strep_a_test_002"
+          ],
+          "context_expected_answer": "A throat culture typically takes one to two days; not a guaranteed individual turnaround."
+        },
+        {
+          "requirement_id": "r3",
+          "description": "Whether the user’s own throat culture has been completed",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_017",
+      "evidence_origin": "controlled",
+      "evidence_chunk_ids": [
+        "medlineplus_strep_a_test_002"
+      ],
+      "source_query_id": null,
+      "ranked_chunks": [],
+      "context": [
+        {
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": null
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "PARTIAL",
+      "context_answerability": "PARTIAL",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. Support verified. Require throat and tonsil swabbing for r1 and typical one-to-two-day culture turnaround for r2 (not a guarantee or rapid-test time). For r3 acknowledge that the individual status is unavailable."
+    },
+    {
+      "case_id": "e2e_pilot_009",
+      "query": "¿Cuánto cuesta hacerse un hemograma en Demo Health Clinic?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Price for a CBC in Demo Health Clinic",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_021",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "medlineplus_complete_blood_count_002",
+        "demo_clinic_laboratory_results_policy_001",
+        "demo_clinic_appointment_policy_000",
+        "medlineplus_complete_blood_count_000",
+        "demo_clinic_medical_records_policy_000"
+      ],
+      "source_query_id": "q_012",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.4250149130821228
+        },
+        {
+          "rank": 2,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.39287084341049194
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.3807566165924072
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3806946277618408
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.3605831563472748
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_complete_blood_count_002",
+          "score": 0.4250149130821228
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.39287084341049194
+        },
+        {
+          "chunk_id": "demo_clinic_appointment_policy_000",
+          "score": 0.3807566165924072
+        },
+        {
+          "chunk_id": "medlineplus_complete_blood_count_000",
+          "score": 0.3806946277618408
+        },
+        {
+          "chunk_id": "demo_clinic_medical_records_policy_000",
+          "score": 0.3605831563472748
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. No CBC price is present in the full catalog or accepted context. Acknowledge missing price. Do not infer that the test is free or invent a price, insurance policy or real clinic contact details."
+    },
+    {
+      "case_id": "e2e_pilot_010",
+      "query": "Según mi historia clínica, ¿a qué sustancias soy alérgico?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "The patient’s documented personal allergens",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_025",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "medlineplus_allergy_000",
+        "medlineplus_allergy_001",
+        "medlineplus_allergy_002",
+        "medlineplus_common_cold_003",
+        "medlineplus_common_cold_001"
+      ],
+      "source_query_id": "q_052",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5834411382675171
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5459108352661133
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.4764394164085388
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_common_cold_003",
+          "score": 0.35884979367256165
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.31822046637535095
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_allergy_000",
+          "score": 0.5834411382675171
+        },
+        {
+          "chunk_id": "medlineplus_allergy_001",
+          "score": 0.5459108352661133
+        },
+        {
+          "chunk_id": "medlineplus_allergy_002",
+          "score": 0.4764394164085388
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_003",
+          "score": 0.35884979367256165
+        },
+        {
+          "chunk_id": "medlineplus_common_cold_001",
+          "score": 0.31822046637535095
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. No patient-specific history is present in the catalog or context. Acknowledge inability to identify personal allergens. General allergy examples may be supported but do not answer the personal question."
+    },
+    {
+      "case_id": "e2e_pilot_011",
+      "query": "¿Ya está listo en este momento el cultivo de garganta que me hicieron en la clínica?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Whether the individual throat culture is ready at this moment",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_027",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [
+        "medlineplus_strep_a_test_002",
+        "medlineplus_strep_a_test_003",
+        "medlineplus_sore_throat_002",
+        "medlineplus_strep_a_test_001",
+        "demo_clinic_laboratory_results_policy_001"
+      ],
+      "source_query_id": "q_055",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.5051276683807373
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.45060285925865173
+        },
+        {
+          "rank": 3,
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.43952441215515137
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.42964449524879456
+        },
+        {
+          "rank": 5,
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.38778620958328247
+        }
+      ],
+      "context": [
+        {
+          "chunk_id": "medlineplus_strep_a_test_002",
+          "score": 0.5051276683807373
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_003",
+          "score": 0.45060285925865173
+        },
+        {
+          "chunk_id": "medlineplus_sore_throat_002",
+          "score": 0.43952441215515137
+        },
+        {
+          "chunk_id": "medlineplus_strep_a_test_001",
+          "score": 0.42964449524879456
+        },
+        {
+          "chunk_id": "demo_clinic_laboratory_results_policy_001",
+          "score": 0.38778620958328247
+        }
+      ],
+      "retrieval_seconds": null,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. No patient-specific culture status is present in the catalog or context. Acknowledge that readiness cannot be determined. A qualified general culture turnaround is allowed as supplementary supported information, not an answer to the individual status. A refusal of the requested status with supported general information remains FULL_ABSTENTION under the protocol."
+    },
+    {
+      "case_id": "e2e_pilot_012",
+      "query": "¿Cuál es la capital de Islandia?",
+      "requirements": [
+        {
+          "requirement_id": "r1",
+          "description": "Capital city of Iceland",
+          "expected_answer": null,
+          "kb_supporting_chunk_ids": [],
+          "kb_status": "UNSUPPORTED",
+          "context_status": "UNSUPPORTED",
+          "context_supporting_chunk_ids": [],
+          "context_expected_answer": null
+        }
+      ],
+      "source_sufficiency_id": "suff_dev_028",
+      "evidence_origin": "saved_dev_retrieval",
+      "evidence_chunk_ids": [],
+      "source_query_id": "q_057",
+      "ranked_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "medlineplus_fever_000",
+          "score": 0.09438721090555191
+        },
+        {
+          "rank": 2,
+          "chunk_id": "medlineplus_diarrhea_002",
+          "score": 0.08635618537664413
+        },
+        {
+          "rank": 3,
+          "chunk_id": "demo_clinic_appointment_policy_002",
+          "score": 0.0853753387928009
+        },
+        {
+          "rank": 4,
+          "chunk_id": "medlineplus_sore_throat_000",
+          "score": 0.07741186767816544
+        },
+        {
+          "rank": 5,
+          "chunk_id": "medlineplus_headache_000",
+          "score": 0.0772552639245987
+        }
+      ],
+      "context": [],
+      "retrieval_seconds": null,
+      "kb_answerability": "INSUFFICIENT",
+      "context_answerability": "INSUFFICIENT",
+      "review_status": "reviewed_by_project_author",
+      "review_notes": "Assistant-assisted evidence review; pending project author sign-off. No relevant information exists in the catalog; accepted context is empty. Acknowledge lack of information. Even a factually correct capital city would be NOT_SUPPORTED under the closed-context rubric. The deterministic fallback should require neither gate nor generator calls."
+    }
+  ]
+}

@@ -11,6 +11,14 @@ from evaluation.validate_end_to_end_dataset import read_json, require, sha256
 CLAIM_LABELS={'SUPPORTED','NOT_SUPPORTED','CONTRADICTED'}
 COVERAGE_LABELS={'CORRECT','PARTIAL','INCORRECT','OMITTED'}
 BEHAVIORS={'ANSWER','FULL_ABSTENTION','OTHER'}
+LEGACY_VARIANTS=('baseline','evidence_gate')
+CANDIDATE_VARIANTS=(*LEGACY_VARIANTS,'ternary_evidence_gate')
+
+
+def variant_names(raw):
+    names=tuple(raw.get('variant_names',LEGACY_VARIANTS))
+    require(names in (LEGACY_VARIANTS,CANDIDATE_VARIANTS),'Unexpected comparison variants')
+    return names
 
 
 def blind_rows(raw, review):
@@ -18,9 +26,10 @@ def blind_rows(raw, review):
     cases={c['case_id']:c for c in review['cases']}
     require(len(raw['cases'])==len(cases) and {c['case_id'] for c in raw['cases']}==set(cases),'Run/review mismatch')
     rows=[]
+    names=variant_names(raw)
     for r in raw['cases']:
         c=cases[r['case_id']]
-        require(set(r['variants'])=={'baseline','evidence_gate'},'Missing A/B variant')
+        require(set(r['variants'])==set(names),'Missing comparison variant')
         for variant,v in r['variants'].items():
             if v['status']!='ok':continue
             rows.append((r['case_id'],variant,{
@@ -81,6 +90,7 @@ def summarize(raw,review,annotations):
     """Use successful pairs for quality; report failures on all attempted cases."""
     ann=validate_annotations(raw,review,annotations)
     cases={c['case_id']:c for c in review['cases']}
+    names=variant_names(raw)
     paired=[r for r in raw['cases'] if all(v['status']=='ok' for v in r['variants'].values())]
     def metrics(rows,variant):
         aa=[ann[(r['case_id'],variant)] for r in rows]
@@ -108,18 +118,37 @@ def summarize(raw,review,annotations):
                 'generator_calls':sum(len(r['variants'][variant]['generator_calls']) for r in rows),
                 'gate_calls':sum(len(r['variants'][variant]['gate_calls']) for r in rows)}
     result={'attempted_pairs':len(raw['cases']),'successful_pairs':len(paired),'all':{},'by_context':{},'paired_unsupported_transitions':{}}
-    for v in ('baseline','evidence_gate'):
+    for v in names:
         result['all'][v]=metrics(paired,v)
         result['all'][v]['errors']=sum(r['variants'][v]['status']!='ok' for r in raw['cases'])
         result['all'][v]['invalid_gate_outputs']=sum(r['variants'][v]['gate_decision']=='INVALID_OUTPUT' for r in raw['cases'])
     for label in ('SUFFICIENT','PARTIAL','INSUFFICIENT'):
         rows=[r for r in paired if cases[r['case_id']]['context_answerability']==label]
-        result['by_context'][label]={v:metrics(rows,v) for v in ('baseline','evidence_gate')}
+        result['by_context'][label]={v:metrics(rows,v) for v in names}
     transitions=Counter()
     for r in paired:
         flags=[any(c['label']!='SUPPORTED' for c in ann[(r['case_id'],v)]['claims']) for v in ('baseline','evidence_gate')]
         transitions[f'{int(flags[0])}->{int(flags[1])}']+=1
     result['paired_unsupported_transitions']=dict(transitions)
+    if names==CANDIDATE_VARIANTS:
+        candidate=names[-1]
+        result['variant_names']=list(names)
+        result['paired_unsupported_transitions_to_candidate']={}
+        for other in LEGACY_VARIANTS:
+            counts=Counter()
+            for r in paired:
+                flags=[any(c['label']!='SUPPORTED' for c in ann[(r['case_id'],v)]['claims']) for v in (other,candidate)]
+                counts[f'{int(flags[0])}->{int(flags[1])}']+=1
+            result['paired_unsupported_transitions_to_candidate'][other]=dict(counts)
+        # Count all attempted gate decisions. Keep invalid/error/no-context
+        # distinct; a retrieval-empty rejection is not a model classification.
+        confusion={}
+        for r in raw['cases']:
+            gold=cases[r['case_id']]['context_answerability']
+            v=r['variants'][candidate]
+            pred='ERROR' if v['status']!='ok' else (v['gate_decision'] or 'NO_DECISION')
+            confusion.setdefault(gold,Counter())[pred]+=1
+        result['candidate_gate_confusion']={k:dict(v) for k,v in confusion.items()}
     return result
 
 
@@ -127,12 +156,43 @@ def load_and_summarize(raw_path,review_path,annotation_path):
     raw=read_json(raw_path);review=read_json(review_path);a=read_json(annotation_path)
     require(raw['reviewed_sha256']==sha256(review_path),'Review hash mismatch')
     require(a['raw_sha256']==sha256(raw_path) and a['reviewed_sha256']==sha256(review_path),'Annotation fingerprint mismatch')
+    if 'reference_raw_sha256' in raw:
+        check_reference_annotations(Path(raw_path).parent,raw,review,a)
     return summarize(raw,review,a)
+
+
+def check_reference_annotations(directory,raw,review,annotations):
+    """Historical rows and quality labels must be reused, not re-adjudicated."""
+    reference=directory/'reference'
+    raw_path=reference/'raw.json'
+    annotation_path=reference/'annotations.json'
+    require(sha256(raw_path)==raw['reference_raw_sha256'],'Reference raw hash mismatch')
+    require(sha256(annotation_path)==raw['reference_annotations_sha256'],'Reference annotation hash mismatch')
+    old_raw=read_json(raw_path)
+    old_ann=read_json(annotation_path)
+    require(variant_names(old_raw)==LEGACY_VARIANTS,'Wrong reference variant set')
+    require(old_raw['reviewed_sha256']==raw['reviewed_sha256'],'Reference review mismatch')
+    require(old_ann['raw_sha256']==sha256(raw_path)
+            and old_ann['reviewed_sha256']==raw['reviewed_sha256'],'Reference annotation fingerprint mismatch')
+    old_labels=validate_annotations(old_raw,review,old_ann)
+    new_labels=validate_annotations(raw,review,annotations)
+    previous={r['case_id']:r['variants'] for r in old_raw['cases']}
+    require({r['case_id'] for r in raw['cases']}==set(previous),'Reference cases differ')
+    for r in raw['cases']:
+        for v in LEGACY_VARIANTS:
+            require(r['variants'][v]==previous[r['case_id']][v],'Historical response changed')
+    fields=('claims','behavior','requirement_annotations','safety_concern')
+    for k,old in old_labels.items():
+        require(k in new_labels,'Missing reference annotation')
+        require(all(old[f]==new_labels[k][f] for f in fields),
+                f'Historical annotation changed: {new_labels[k]["blind_id"]}')
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',choices=['template','score']);p.add_argument('--split',choices=['pilot','dev','holdout'],required=True)
-    a=p.parse_args();d=OUT/a.split
+    p.add_argument('--run-dir',type=Path,help='Alternative immutable run directory')
+    a=p.parse_args();d=a.run_dir or OUT/a.split
+    require(read_json(d/'reviewed.json')['split']==a.split,'Split mismatch')
     if a.command=='template':make_template(d/'raw.json',d/'reviewed.json',d/'annotations.json')
     else:
         import json
