@@ -125,23 +125,35 @@ responses have an empty source list. An unavailable generator returns HTTP
 
 ## Evaluation and limitations
 
-The final local demo used 18 turns across 10 conversations. All 18 requests
-completed, with 12 pass, 3 partial and 3 fail judgments in manual review.
-All 12 expected evidence sets were retrieved, and all 65 returned source
-items matched the frozen catalog. Median substantive request latency was
-7.65 s (9.86 s for source-bearing turns), on the original laptop deployment.
-These are descriptive results from a small acceptance checklist, not
-independent clinical validation or a controlled speed comparison.
+The local demo used 18 turns across 10 conversations. We retained the original
+run and performed a targeted system-prompt refinement after reviewing its
+failures.
 
-Read the [manual review](evaluation/results/final_demo/review.md),
-[original raw output](evaluation/results/final_demo/raw.json) and
-[rerun protocol](evaluation/FINAL_DEMO_PROTOCOL.md). The original run predates
-the final code cleanup. Fresh runs should be labeled regressions, not
-the original evaluation.
+| Metric | Original | Refined |
+|---|---:|---:|
+| Successful API turns | 18/18 | 18/18 |
+| Pass / partial / fail (manual review) | 12 / 3 / 3 | 15 / 2 / 1 |
+| Complete expected evidence sets retrieved | 12/12 | 12/12 |
+| Unique source metadata matches | 65/65 | 65/65 |
+| Median substantive request latency | 7.65 s | 8.20 s |
+| Median source-bearing request latency | 9.86 s | 9.84 s |
+
+The two runs retrieved identical ordered source lists and matching catalog
+passages for every turn. We retained the refined prompt, which improves
+several known failure cases without an additional generation call. These are
+descriptive results from a small, reused acceptance checklist, not an
+independent holdout, clinical validation or controlled speed comparison.
+
+Read the [original manual review](evaluation/results/final_demo/review.md)
+and [raw output](evaluation/results/final_demo/raw.json), the
+[refinement comparison](evaluation/results/final_demo/refinement_review.md)
+and [refined raw output](evaluation/results/final_demo/raw_refinement.json),
+and the [rerun protocol](evaluation/FINAL_DEMO_PROTOCOL.md).
 
 Important limitations remain: unsupported details, translation errors,
-imperfect topic recovery, tangential sources, and no verified clinical safety.
-Do not submit sensitive data or rely on the chatbot for medical decisions.
+imperfect topic recovery, tangential sources and omission of urgency in a
+warning-sign example. No clinical safety is established. Do not submit
+sensitive data or rely on the chatbot for medical decisions.
 
 ## Experimental history
 

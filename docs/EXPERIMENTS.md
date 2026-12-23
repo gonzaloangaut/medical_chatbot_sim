@@ -60,8 +60,13 @@ request. Neither model is fine-tuned in this project.
 
 ## Final assessment
 
-See [the final review](../evaluation/results/final_demo/review.md).
-The final demo has functional successes and explicit semantic failures.
+See [the original review](../evaluation/results/final_demo/review.md) and
+[the prompt-refinement regression review](../evaluation/results/final_demo/refinement_review.md).
+A targeted prompt adjustment improved the manual verdicts on the reused
+checklist from 12 pass / 3 partial / 3 fail to 15 pass / 2 partial / 1 fail.
+The remaining failure omitted warning-sign urgency. No additional LLM call
+or retriever change was introduced. The reused checklist cannot establish
+independent performance gains.
 The historical tests and evaluation results remain available through the tag,
 but the maintained application has a single generation path and a smaller
 test/evaluation surface. No clinical safety, production readiness, or
